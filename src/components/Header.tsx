@@ -12,38 +12,31 @@ const BRAND_LOGO_URL =
 
 const recentProjectItems = [
   {
-    title: "Luxor",
-    subtitle: "Aparna Luxor · Bespoke Premium Living",
+    title: "APARNA LUXOR",
     href: "/projects/aparna-luxor",
   },
   {
-    title: "AP Bion",
-    subtitle: "Aparna Bion · Contemporary Residence",
+    title: "APARNA BION",
     href: "/projects/aparna-bion",
   },
   {
-    title: "Zicon",
-    subtitle: "Aparna Zicon Sarovar · Luxury High-Rise",
+    title: "APARNA ZICON",
     href: "/projects/aparna-zicon-sarovar",
   },
   {
-    title: "Villa",
-    subtitle: "Custom Architectural Sanctuary",
+    title: "VILLA",
     href: "/projects/villa",
   },
   {
-    title: "Zenon",
-    subtitle: "Aparna Zenon · Contemporary Urban Interior",
+    title: "APARNA ZENON",
     href: "/projects/aparna-zenon",
   },
   {
-    title: "Aparna Cyber Heights",
-    subtitle: "Gated High-Rise Residence · West Hyderabad",
+    title: "APARNA CYBER HEIGHTS",
     href: "/projects/aparna-cyber-heights",
   },
   {
-    title: "Lansum Eldorado",
-    subtitle: "Luxury Sky Residence · West Hyderabad",
+    title: "LANSUM ELDORADO",
     href: "/projects/lansum-eldorado",
   },
 ];
@@ -226,20 +219,15 @@ export default function Header() {
                                   : "hover:bg-neutral-50 text-[#1A1A1A]"
                               }`}
                             >
-                              <div className="flex flex-col">
-                                <span
-                                  className={`text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
-                                    isCurrent
-                                      ? "text-[#C19B6C]"
-                                      : "text-[#1A1A1A] group-hover:text-[#C19B6C]"
-                                  }`}
-                                >
-                                  {item.title}
-                                </span>
-                                <span className="text-[11px] text-neutral-500">
-                                  {item.subtitle}
-                                </span>
-                              </div>
+                              <span
+                                className={`text-xs font-heading font-bold uppercase tracking-wider transition-colors ${
+                                  isCurrent
+                                    ? "text-[#C19B6C]"
+                                    : "text-[#1A1A1A] group-hover:text-[#C19B6C]"
+                                }`}
+                              >
+                                {item.title}
+                              </span>
                               <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#C19B6C] group-hover:translate-x-0.5 transition-all shrink-0" />
                             </Link>
                           );
@@ -366,12 +354,7 @@ export default function Header() {
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center justify-between px-3 py-2 rounded-lg bg-neutral-50 hover:bg-[#C19B6C]/10 text-xs text-[#1A1A1A] transition-colors"
                       >
-                        <div>
-                          <span className="font-semibold block">{item.title}</span>
-                          <span className="text-[11px] text-neutral-500">
-                            {item.subtitle}
-                          </span>
-                        </div>
+                        <span className="font-semibold block">{item.title}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#C19B6C]" />
                       </Link>
                     ))}
