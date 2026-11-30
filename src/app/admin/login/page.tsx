@@ -3,7 +3,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, User, Eye, EyeOff, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
+import {
+  Lock,
+  User,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Loader2,
+  ArrowLeft,
+} from "lucide-react";
+import AdminBrandLogo from "@/components/admin/AdminBrandLogo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -47,28 +56,36 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAFAFA] text-[#1A1A1A] flex flex-col justify-center items-center px-4 py-12">
-      <div className="w-full max-w-md">
-        {/* Brand Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[10px] font-mono uppercase tracking-[0.22em] text-[#C19B6C] font-semibold mb-4 shadow-sm">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Private Studio Console</span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#1A1A1A]">
-            Admin Sign In
+    <div className="relative min-h-screen w-full bg-[#09090B] text-[#FAFAFA] flex flex-col justify-center items-center px-4 py-12 overflow-hidden">
+      {/* Subtle radial champagne-gold ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_50%_18%,rgba(193,155,108,0.14),transparent_70%)]"
+      />
+
+      <div className="relative z-10 w-full max-w-md">
+        {/* Custom Geometric Logo & Workspace Header */}
+        <div className="flex flex-col items-center text-center mb-8">
+          <AdminBrandLogo />
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#FAFAFA] mt-6">
+            Sign in to Workspace
           </h1>
-          <p className="text-sm text-neutral-600 mt-2">
-            Interior Solutions &amp; Constructions · Lead CRM
+          <p className="text-sm text-[#A1A1AA] mt-1.5">
+            Enter your executive credentials to manage client enquiries
           </p>
         </div>
 
-        {/* WordPress-style Login Card */}
-        <div className="bg-[#FFFFFF] border border-black/10 border-t-4 border-t-[#C19B6C] rounded-2xl shadow-[0_20px_50px_-15px_rgba(26,26,26,0.08)] p-6 sm:p-8">
+        {/* Obsidian Glass Login Card */}
+        <div className="relative overflow-hidden bg-[#111114]/95 backdrop-blur-md border border-white/[0.08] rounded-2xl shadow-[0_24px_80px_-20px_rgba(0,0,0,0.85)] p-6 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C19B6C] to-transparent"
+          />
+
           {errorMessage && (
             <div
               role="alert"
-              className="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700 font-medium"
+              className="mb-5 px-4 py-3 rounded-xl bg-red-950/50 border border-red-500/30 text-xs sm:text-sm text-red-200 font-medium"
             >
               {errorMessage}
             </div>
@@ -78,7 +95,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="admin-id"
-                className="block text-xs font-mono uppercase tracking-[0.16em] text-[#1A1A1A]/75 font-semibold mb-2"
+                className="block text-[11px] font-mono uppercase tracking-[0.18em] text-[#A1A1AA] font-semibold mb-2"
               >
                 Admin ID or Email
               </label>
@@ -93,7 +110,7 @@ export default function AdminLoginPage() {
                   value={adminId}
                   onChange={(e) => setAdminId(e.target.value)}
                   placeholder="Enter admin ID or email"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-neutral-200 bg-[#FAFAFA] focus:bg-white focus:border-[#C19B6C] focus:outline-none text-sm text-[#1A1A1A] transition-colors"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.08] bg-[#09090B] text-[#FAFAFA] placeholder:text-[#71717A] focus:border-[#C19B6C]/70 focus:ring-1 focus:ring-[#C19B6C]/30 focus:outline-none text-sm transition-all"
                 />
               </div>
             </div>
@@ -101,7 +118,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-mono uppercase tracking-[0.16em] text-[#1A1A1A]/75 font-semibold mb-2"
+                className="block text-[11px] font-mono uppercase tracking-[0.18em] text-[#A1A1AA] font-semibold mb-2"
               >
                 Password
               </label>
@@ -116,13 +133,13 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-11 py-3 rounded-xl border border-neutral-200 bg-[#FAFAFA] focus:bg-white focus:border-[#C19B6C] focus:outline-none text-sm text-[#1A1A1A] transition-colors"
+                  className="w-full pl-10 pr-11 py-3 rounded-xl border border-white/[0.08] bg-[#09090B] text-[#FAFAFA] placeholder:text-[#71717A] focus:border-[#C19B6C]/70 focus:ring-1 focus:ring-[#C19B6C]/30 focus:outline-none text-sm transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-[#1A1A1A] p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#C19B6C] p-1 transition-colors cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -136,7 +153,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#1A1A1A] hover:bg-[#C19B6C] hover:text-[#1A1A1A] disabled:opacity-60 text-white font-semibold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full bg-[#C19B6C] hover:bg-[#D4AF7A] hover:shadow-[0_0_28px_-6px_rgba(193,155,108,0.55)] disabled:opacity-60 text-[#09090B] font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -145,7 +162,7 @@ export default function AdminLoginPage() {
                 </>
               ) : (
                 <>
-                  <span>Sign In to Dashboard</span>
+                  <span>Enter Workspace</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
@@ -156,9 +173,10 @@ export default function AdminLoginPage() {
         <div className="text-center mt-6">
           <Link
             href="/"
-            className="text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-[#C19B6C] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#71717A] hover:text-[#C19B6C] transition-colors"
           >
-            ← Return to Public Website
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Public Website</span>
           </Link>
         </div>
       </div>

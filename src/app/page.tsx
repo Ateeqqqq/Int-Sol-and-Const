@@ -24,6 +24,9 @@ const PricingEngine = dynamic(() => import("@/components/PricingEngine"), {
   ssr: false,
 });
 const ContactForm = dynamic(() => import("@/components/ContactForm"));
+const GoogleReviewsMarquee = dynamic(
+  () => import("@/components/GoogleReviewsMarquee")
+);
 
 export default function HomePage() {
   return (
@@ -117,6 +120,12 @@ export default function HomePage() {
 
         {/* 6. Concierge Desk Client Intake Form */}
         <ContactForm />
+
+        {/* Animated Drawing Divider: Contact -> Verified Google Reviews */}
+        <AnimatedDivider label="Client Voices" />
+
+        {/* 7. Verified Google Reviews Auto-Scrolling Marquee */}
+        <GoogleReviewsMarquee />
       </main>
 
       {/* Global Footer */}

@@ -14,5 +14,12 @@ export default async function AdminDashboardPage() {
     redirect("/admin/login");
   }
 
-  return <AdminDashboardClient adminId={session.adminId} />;
+  const adminEmail =
+    process.env.ADMIN_EMAIL?.trim() ||
+    process.env.ADMIN_NOTIFICATION_EMAIL?.trim() ||
+    "interiorsolutionsho@gmail.com";
+
+  return (
+    <AdminDashboardClient adminId={session.adminId} adminEmail={adminEmail} />
+  );
 }
