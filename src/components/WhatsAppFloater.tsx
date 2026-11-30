@@ -22,7 +22,7 @@ export default function WhatsAppFloater() {
   return (
     <aside
       aria-label="Direct WhatsApp Consultation"
-      className="fixed bottom-16 sm:bottom-6 right-6 z-50 flex items-center"
+      className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex items-center"
     >
       <a
         href={whatsappUrl}

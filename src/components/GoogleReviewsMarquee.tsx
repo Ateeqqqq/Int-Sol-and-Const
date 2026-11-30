@@ -96,8 +96,8 @@ function GoogleMark({ className = "w-5 h-5" }: { className?: string }) {
 
 function ReviewCard({ review }: { review: GoogleReview }) {
   return (
-    <div className="pr-5 sm:pr-6 shrink-0">
-      <article className="group relative w-[310px] sm:w-[390px] lg:w-[420px] h-full flex flex-col justify-between rounded-2xl bg-[#FFFFFF] border border-black/[0.08] hover:border-[#C19B6C]/60 shadow-[0_12px_36px_-18px_rgba(26,26,26,0.12)] hover:shadow-[0_22px_50px_-15px_rgba(193,155,108,0.28)] p-6 sm:p-7 transition-all duration-300">
+    <div className="pr-4 sm:pr-6 shrink-0">
+      <article className="group relative w-[285px] sm:w-[390px] lg:w-[420px] h-full flex flex-col justify-between rounded-2xl bg-[#FFFFFF] border border-black/[0.08] hover:border-[#C19B6C]/60 shadow-[0_12px_36px_-18px_rgba(26,26,26,0.12)] hover:shadow-[0_22px_50px_-15px_rgba(193,155,108,0.28)] p-5 sm:p-7 transition-all duration-300">
         {/* Subtle Champagne Gold Top Accent */}
         <div
           aria-hidden="true"
@@ -173,7 +173,7 @@ export default function GoogleReviewsMarquee() {
       {/* ====================================================================
           HEADER: Verified Google Reviews + 4.9★ Rating Summary + Toggle
           ==================================================================== */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-12 sm:mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 mb-10 sm:mb-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <div className="inline-flex items-center gap-2 mb-3">

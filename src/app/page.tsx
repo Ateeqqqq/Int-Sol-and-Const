@@ -30,7 +30,7 @@ const GoogleReviewsMarquee = dynamic(
 
 export default function HomePage() {
   return (
-    <div className="w-full flex flex-col bg-white text-[#1A1A1A]">
+    <div className="w-full flex flex-col bg-white text-[#1A1A1A] overflow-x-hidden">
       {/* Global Navigation Header */}
       <Header />
 

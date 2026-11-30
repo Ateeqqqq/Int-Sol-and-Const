@@ -136,7 +136,7 @@ export default function PortfolioGrid() {
   return (
     <section id="projects" className="py-24 sm:py-32 w-full bg-white text-[#1A1A1A]">
       {/* Full-width outer container spanning edge-to-edge */}
-      <div className="w-full px-6 sm:px-10 lg:px-16">
+      <div className="w-full px-4 sm:px-6 md:px-10 lg:px-16">
         {/* ====================================================================
             HEADER: Editorial Section Title & Clean Category Filtering
             ==================================================================== */}
