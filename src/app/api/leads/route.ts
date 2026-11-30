@@ -1,92 +1,72 @@
 import { NextResponse } from "next/server";
+import { publicLeadInputSchema } from "@/lib/validations/enquiry";
+import { processWebsiteEnquiry } from "@/lib/leadService";
 
 export interface LeadRequestBody {
   source?: string;
   name?: string;
+  clientName?: string;
   phone?: string;
   email?: string;
   location?: string;
+  locationOrSociety?: string;
   propertyType?: string;
+  projectType?: string;
+  service?: string;
   estimate?: string;
+  budget?: string;
   message?: string;
+  requirements?: string;
 }
 
 export async function POST(request: Request) {
   try {
-    const body: LeadRequestBody = await request.json();
-
-    const {
-      source = "Website Lead",
-      name = "Anonymous",
-      phone = "Not provided",
-      email = "Not provided",
-      location = "Hyderabad",
-      propertyType = "Residential",
-      estimate = "N/A",
-      message = "General Inquiry",
-    } = body;
-
-    // Structured payload for Google Sheets Webhook
-    const timestamp = new Date().toISOString();
-    const referenceId = `IS-HYD-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    const payload = {
-      referenceId,
-      timestamp,
-      source,
-      name,
-      phone,
-      email,
-      location,
-      propertyType,
-      estimate,
-      message,
-    };
-
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-
-    if (!webhookUrl || webhookUrl.trim() === "") {
-      console.warn(
-        "[Leads API Warning]: GOOGLE_SHEETS_WEBHOOK_URL environment variable is missing or empty in .env.local. Submission recorded locally in development mode:",
-        payload
+    let rawBody: unknown;
+    try {
+      rawBody = await request.json();
+    } catch {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Invalid JSON request body.",
+        },
+        { status: 400 }
       );
+    }
 
-      return NextResponse.json({
+    const parsed = publicLeadInputSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Validation failed. Please verify the submitted details.",
+          errors: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 }
+      );
+    }
+
+    const data = parsed.data;
+    const { referenceId, enquiry } = await processWebsiteEnquiry({
+      clientName: data.clientName || data.name || "Website Visitor",
+      phone: data.phone,
+      email: data.email,
+      locationOrSociety: data.locationOrSociety || data.location,
+      projectType: data.projectType || data.propertyType || data.service,
+      budget: data.budget || data.estimate,
+      requirements: data.requirements || data.message,
+      source: data.source || "Website",
+    });
+
+    return NextResponse.json(
+      {
         success: true,
         referenceId,
-        message: "Lead recorded in development mode (Webhook URL not configured).",
-      });
-    }
-
-    // Forward to Google Apps Script Webhook
-    try {
-      const response = await fetch(webhookUrl.trim(), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-        redirect: "follow",
-      });
-
-      if (!response.ok) {
-        console.warn(
-          `[Leads API Warning]: Webhook responded with status ${response.status}: ${response.statusText}`
-        );
-      }
-    } catch (fetchError) {
-      console.error(
-        "[Leads API Warning]: Failed to reach Google Sheets Webhook:",
-        fetchError
-      );
-      // We do not throw or crash the response to avoid breaking client-side conversion UX
-    }
-
-    return NextResponse.json({
-      success: true,
-      referenceId,
-      message: "Lead successfully recorded and forwarded.",
-    });
+        id: String(enquiry._id),
+        message: "Lead successfully recorded.",
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("[Leads API Error]:", error);
     return NextResponse.json(
