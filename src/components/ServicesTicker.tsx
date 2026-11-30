@@ -26,13 +26,13 @@ function TickerTrack({ isDuplicate = false }: { isDuplicate?: boolean }) {
           <Link
             href={service.href}
             tabIndex={isDuplicate ? -1 : undefined}
-            className="px-4 sm:px-6 uppercase tracking-[0.22em] text-xs md:text-sm font-medium text-[#F5F3EF] hover:text-[#C19B6C] transition-colors duration-200 whitespace-nowrap"
+            className="px-4 sm:px-6 uppercase tracking-[0.2em] text-xs md:text-sm font-semibold text-white hover:text-[#1A1A1A] transition-colors duration-200 whitespace-nowrap"
           >
             {service.label}
           </Link>
           <span
             aria-hidden="true"
-            className="text-[#C19B6C] text-[10px] md:text-xs select-none"
+            className="text-white/85 text-[10px] md:text-xs select-none"
           >
             ◆
           </span>
@@ -44,17 +44,18 @@ function TickerTrack({ isDuplicate = false }: { isDuplicate?: boolean }) {
 
 export default function ServicesTicker() {
   return (
-    <section
+    <div
+      role="region"
       aria-label="Core Interior and Construction Services"
-      className="w-full bg-[#1A1A1A] border-y border-[#C19B6C]/25 py-3.5 sm:py-4 overflow-hidden select-none"
+      className="w-full bg-[#C19B6C] border-y border-white/20 py-3.5 overflow-hidden select-none"
     >
       <div
         className="w-full overflow-hidden"
         style={{
           maskImage:
-            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            "linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
           WebkitMaskImage:
-            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            "linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
         }}
       >
         <div className="flex w-max animate-ticker-rtl hover:[animation-play-state:paused] items-center whitespace-nowrap">
@@ -62,6 +63,6 @@ export default function ServicesTicker() {
           <TickerTrack isDuplicate />
         </div>
       </div>
-    </section>
+    </div>
   );
 }

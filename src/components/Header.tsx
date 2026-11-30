@@ -97,7 +97,7 @@ export default function Header() {
           2. MAIN NAVIGATION BAR
           ==================================================================== */}
       <div className="w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-black/[0.08] shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 sm:h-[78px] flex items-center justify-between gap-4">
           {/* Left Brand Lockup */}
           <Link
             href="/"
@@ -110,13 +110,13 @@ export default function Header() {
               width={564}
               height={443}
               priority
-              className="h-10 sm:h-11 w-auto object-contain rounded-lg bg-[#1A1A1A] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105"
+              className="w-11 h-11 md:w-12 md:h-12 object-contain rounded-lg bg-[#1A1A1A] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0"
             />
             <div className="flex flex-col">
-              <span className="font-heading font-extrabold tracking-[0.08em] text-[11px] sm:text-xs uppercase text-[#1A1A1A] group-hover:text-[#C19B6C] transition-colors leading-tight">
+              <span className="font-heading text-sm md:text-base font-bold tracking-[0.14em] uppercase text-[#1A1A1A] group-hover:text-[#C19B6C] transition-colors leading-tight">
                 INTERIOR SOLUTIONS &amp; CONSTRUCTIONS
               </span>
-              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#C19B6C] font-mono font-semibold mt-0.5">
+              <span className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-[#C19B6C] font-mono font-semibold mt-0.5">
                 TOLICHOWKI • HYDERABAD
               </span>
             </div>
@@ -126,7 +126,7 @@ export default function Header() {
           <nav
             role="navigation"
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs font-medium text-[#1A1A1A]"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-[#1A1A1A]"
           >
             <Link
               href="/"
@@ -266,10 +266,10 @@ export default function Header() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="group hidden lg:inline-flex items-center justify-center gap-1.5 bg-[#1A1A1A] hover:bg-[#C19B6C] text-white hover:text-[#1A1A1A] border border-[#1A1A1A] hover:border-[#C19B6C] px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all shadow-sm whitespace-nowrap"
+              className="group hidden lg:inline-flex items-center justify-center gap-1.5 bg-[#1A1A1A] hover:bg-[#C19B6C] text-white hover:text-[#1A1A1A] border border-[#1A1A1A] hover:border-[#C19B6C] px-5 py-2.5 rounded-xl text-sm font-semibold tracking-wide transition-all shadow-sm whitespace-nowrap"
             >
               <span>Book Free Design Visit</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#C19B6C] group-hover:text-[#1A1A1A] transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-[#C19B6C] group-hover:text-[#1A1A1A] transition-colors" />
             </Link>
 
             <button
