@@ -71,22 +71,22 @@ export default function Header() {
       {/* ====================================================================
           1. TOP ANNOUNCEMENT BAR
           ==================================================================== */}
-      <div className="w-full bg-[#1A1A1A] text-white py-2 px-4 sm:px-8 lg:px-12 text-xs">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
+      <div className="w-full bg-[#0F0F11] text-white py-2 px-4 sm:px-8 lg:px-10 text-xs border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-            <span className="font-semibold tracking-wider uppercase text-[#C19B6C]">
+            <span className="font-semibold tracking-wider uppercase text-[#C19B6C] whitespace-nowrap">
               ACTIVE SITES IN WEST HYDERABAD
             </span>
-            <span className="hidden lg:inline text-neutral-500">|</span>
-            <span className="hidden md:inline text-neutral-300">
+            <span className="hidden lg:inline text-neutral-600">|</span>
+            <span className="hidden md:inline text-[#E4E4E7]/80 truncate">
               Narsingi • Nallagandla • Kokapet • Tellapur • Financial District
             </span>
           </div>
 
           <Link
             href="/contact"
-            className="text-white hover:text-[#C19B6C] underline underline-offset-4 font-medium transition-colors whitespace-nowrap"
+            className="text-white hover:text-[#C19B6C] underline underline-offset-4 decoration-[#C19B6C]/60 font-medium transition-colors whitespace-nowrap shrink-0"
           >
             Schedule a Live Site Walkthrough →
           </Link>
@@ -96,8 +96,8 @@ export default function Header() {
       {/* ====================================================================
           2. MAIN NAVIGATION BAR
           ==================================================================== */}
-      <div className="w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-black/[0.08] shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
           {/* Left Brand Lockup */}
           <Link
             href="/"
@@ -266,10 +266,10 @@ export default function Header() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="hidden lg:inline-flex items-center justify-center gap-1.5 bg-[#1A1A1A] hover:bg-[#C19B6C] hover:text-[#1A1A1A] text-white px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition-colors whitespace-nowrap"
+              className="group hidden lg:inline-flex items-center justify-center gap-1.5 bg-[#1A1A1A] hover:bg-[#C19B6C] text-white hover:text-[#1A1A1A] border border-[#1A1A1A] hover:border-[#C19B6C] px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all shadow-sm whitespace-nowrap"
             >
               <span>Book Free Design Visit</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#C19B6C] group-hover:text-[#1A1A1A] transition-colors" />
             </Link>
 
             <button

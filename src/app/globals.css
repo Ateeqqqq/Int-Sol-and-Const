@@ -157,4 +157,18 @@
   animation: marquee-scroll 48s linear infinite;
 }
 
+/* Seamless Right-to-Left Services Ticker Keyframes */
+@keyframes ticker-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker-rtl {
+  animation: ticker-rtl 30s linear infinite;
+}
+
 

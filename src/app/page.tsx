@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
+import ServicesTicker from "@/components/ServicesTicker";
 import ConversionStrip from "@/components/ConversionStrip";
 import AnimatedDivider from "@/components/AnimatedDivider";
 
@@ -38,6 +39,9 @@ export default function HomePage() {
       <main className="relative z-10 w-full flex-1">
         {/* 1. Full-Width Editorial Hero Section */}
         <HeroSection />
+
+        {/* 1.5. Continuous RTL Architectural Services Ticker */}
+        <ServicesTicker />
 
         {/* Animated Drawing Divider: Hero -> Portfolio */}
         <AnimatedDivider label="Selected Projects" />
